@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serve Christianity | Handmade With Faith</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6f0;color:#211f1a;font-family:Georgia,serif}
+header{background:#171714;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.logo{color:#c7aa75;font-size:20px;letter-spacing:2px}
+.logo small{display:block;text-align:center;font-size:9px;letter-spacing:4px;margin-top:5px}
+nav{display:flex;align-items:center;gap:12px}
+nav a{color:white;text-decoration:none;font-size:13px}
+button{cursor:pointer}
+nav button,.dark{background:transparent;color:white;border:1px solid #b99a61;padding:9px 12px}
+.hero{min-height:480px;padding:70px 8%;display:flex;align-items:center;color:white;background:linear-gradient(90deg,#171714ed,#17171440),url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=1400') center/cover}
+.hero div{max-width:540px}
+.eyebrow{color:#c6a66e;letter-spacing:4px;font-size:11px}
+h1{font-size:clamp(45px,8vw,76px);font-weight:normal;line-height:1.08;margin:20px 0}
+.hero p{line-height:1.9;color:#eee}
+.gold{background:#b99a61;border:0;padding:15px 24px;color:#171714;margin-top:15px}
+section{padding:65px 6%}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2,.about h2{font-size:36px;font-weight:normal}
+.heading p{color:#777}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{padding:10px 16px;border:1px solid #c9c1b1;background:transparent}
+.filters button.active{background:#211f1a;color:white}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.product{background:white;padding-bottom:18px}
+.product img{width:100%;height:270px;object-fit:cover;background:#eee}
+.info{padding:14px}
+.info h3{font-weight:normal;font-size:19px}
+.info p{font-size:13px;color:#777;line-height:1.6}
+.price{color:#9b7940;font-size:17px}
+.add{width:100%;padding:12px;background:#211f1a;color:white;border:0;margin-top:12px}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:#777}
+.about{background:#211f1a;color:white;text-align:center;padding:75px 12%}
+.about p{line-height:2;color:#ddd}
+.contact{text-align:center}
+.contact a{color:#967746}
+footer{background:#171714;color:#c7aa75;text-align:center;padding:30px;font-size:12px;letter-spacing:1px}
+.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:20;overflow:auto;padding:15px}
+.panel{background:#fff;color:#211f1a;max-width:580px;margin:25px auto;padding:23px}
+.close{float:right;background:none;border:0;font-size:26px}
+.field{margin:14px 0}
+.field label{display:block;font-size:13px;margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #ccc;background:white}
+.action{padding:11px 16px;border:0;background:#211f1a;color:white;margin:5px 3px}
+.delete{background:#963f35}
+.cart-item,.admin-item{padding:12px 0;border-bottom:1px solid #ddd}
+.cart-item{display:flex;justify-content:space-between;gap:10px}
+.cart-item button{border:0;background:none;color:#a33}
+.admin-item img{width:50px;height:50px;object-fit:cover;vertical-align:middle;margin-right:8px}
+.small{font-size:12px;color:#777}
+@media(max-width:650px){
+ header{padding:13px 3%}
+ .logo{font-size:14px}
+ nav{gap:6px}
+ nav a{font-size:11px}
+ nav button{padding:7px;font-size:11px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .product img{height:190px}
+ section{padding:45px 4%}
+ .hero{min-height:420px;padding:40px 7%}
+ .info{padding:9px}
+ .info h3{font-size:16px}
+}
+@media(max-width:360px){.products{grid-template-columns:1fr}.product img{height:240px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">SERVE CHRISTIANITY<small>FAITH • LOVE • CRAFT</small></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#shop">Shop</a>
+  <button onclick="openCart()">Bag (<span id="count">0</span>)</button>
+  <button onclick="openAdmin()">Admin</button>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <div>
+  <div class="eyebrow">HANDMADE WITH PURPOSE</div>
+  <h1>Faith in Every Creation.</h1>
+  <p>Thoughtfully handmade creations inspired by faith, crafted with love, and made to bring beauty into your life.</p>
+  <button class="gold" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">DISCOVER OUR COLLECTION</button>
+ </div>
+</div>
+
+<section id="shop">
+ <div class="heading">
+  <div class="eyebrow">OUR COLLECTION</div>
+  <h2>Made With Love</h2>
+  <p>Meaningful pieces. Beautiful craftsmanship. Timeless faith.</p>
+ </div>
+ <div class="filters">
+  <button class="active" onclick="filter('All',this)">All</button>
+  <button onclick="filter('Decor',this)">Home Decor</button>
+  <button onclick="filter('Jewelry',this)">Jewelry</button>
+  <button onclick="filter('Gifts',this)">Gifts</button>
+  <button onclick="filter('Other',this)">Other</button>
+ </div>
+ <div class="products" id="products"></div>
+</section>
+
+<section class="about">
+ <div class="eyebrow">OUR PHILOSOPHY</div>
+ <h2>More Than Just Handmade.</h2>
+ <p>At Serve Christianity, every creation tells a story. We believe beauty, creativity and faith belong together. Our mission is to create meaningful handmade pieces that inspire love, hope and devotion.</p>
+</section>
+
+<section class="contact">
+ <div class="eyebrow">GET IN TOUCH</div>
+ <h2>We'd Love to Hear From You</h2>
+ <p>Questions or custom orders? Contact us.</p>
+ <a id="contact" href="#" target="_blank">Contact us on WhatsApp</a>
+</section>
+
+<footer>SERVE CHRISTIANITY<p>Made with faith. Crafted with love.</p>© 2026 Serve Christianity</footer>
+
+<div class="overlay" id="cartBox">
+ <div class="panel">
+  <button class="close" onclick="closeBox('cartBox')">×</button>
+  <h2>Your Shopping Bag</h2>
+  <div id="cartItems"></div>
+  <h3 id="total">Total: Rs. 0</h3>
+  <div class="field"><label>Your name</label><input id="customer" placeholder="Your name"></div>
+  <div class="field"><label>Delivery address</label><textarea id="address" placeholder="Your complete address"></textarea></div>
+  <button class="action" onclick="checkout()">Order on WhatsApp</button>
+ </div>
+</div>
+
+<div class="overlay" id="loginBox">
+ <div class="panel">
+  <button class="close" onclick="closeBox('loginBox')">×</button>
+  <h2>Store Administration</h2>
+  <p class="small">Enter admin password.</p>
+  <input id="password" type="password" placeholder="Password">
+  <p class="small">Temporary demo password: 2468</p>
+  <button class="action" onclick="login()">Login</button>
+ </div>
+</div>
+
+<div class="overlay" id="adminBox">
+ <div class="panel">
+  <button class="close" onclick="closeBox('adminBox')">×</button>
+  <h2>Admin Dashboard</h2>
+  <p>Manage your products.</p>
+  <h3>Add / Edit Product</h3>
+  <div class="field"><label>Product name</label><input id="pName" placeholder="Product name"></div>
+  <div class="field"><label>Price in PKR</label><input id="pPrice" type="number" placeholder="1500"></div>
+  <div class="field">
+   <label>Category</label>
+   <select id="pCategory"><option>Decor</option><option>Jewelry</option><option>Gifts</option><option>Other</option></select>
+  </div>
+  <div class="field"><label>Description</label><textarea id="pDescription" placeholder="Product description"></textarea></div>
+  <div class="field"><label>Product photo</label><input id="pImage" type="file" accept="image/*"></div>
+  <p class="small" id="imageStatus">Choose an image from your phone.</p>
+  <button class="action" onclick="saveProduct()">Save Product</button>
+  <button class="action" onclick="resetForm()">Clear Form</button>
+  <hr>
+  <h3>Your Products</h3>
+  <div id="adminProducts"></div>
+  <hr>
+  <h3>WhatsApp Settings</h3>
+  <div class="field"><label>WhatsApp number with country code</label><input id="waNumber" placeholder="923001234567"></div>
+  <button class="action" onclick="saveSettings()">Save Settings</button>
+  <button class="action delete" onclick="closeBox('adminBox')">Logout</button>
+ </div>
+</div>
+
+<script>
+const starter=[
+ {id:1,name:"Grace & Faith Candle",price:1200,category:"Decor",description:"A beautiful handmade candle for peaceful moments.",image:"https://images.unsplash.com/photo-1603006905003-be475563bc59?w=700"},
+ {id:2,name:"Faith Inspired Journal",price:950,category:"Gifts",description:"A meaningful journal for your thoughts and prayers.",image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=700"},
+ {id:3,name:"Golden Cross Necklace",price:1800,category:"Jewelry",description:"An elegant faith-inspired accessory.",image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700"}
+];
+
+let products=read("sc_products",starter);
+let cart=[];
+let editId=null;
+let imageData="";
+
+function read(key,fallback){
+ try{return JSON.parse(localStorage.getItem(key))||fallback}catch(e){return fallback}
+}
+function money(n){return "Rs. "+Number(n).toLocaleString("en-PK")}
+function saveDB(){
+ try{localStorage.setItem("sc_products",JSON.stringify(products));return true}
+ catch(e){alert("Storage full. Use a smaller photo.");return false}
+}
+function render(category="All"){
+ const area=document.getElementById("products");
+ area.innerHTML="";
+ const list=products.filter(p=>category==="All"||p.category===category);
+ if(!list.length){area.innerHTML='<div class="empty">No products here yet.</div>';return}
+ list.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="product";
+  const img=document.createElement("img");
+  img.src=p.image;
+  img.alt=p.name;
+  const info=document.createElement("div");
+  info.className="info";
+  const h=document.createElement("h3");h.textContent=p.name;
+  const d=document.createElement("p");d.textContent=p.description;
+  const price=document.createElement("div");price.className="price";price.textContent=money(p.price);
+  const btn=document.createElement("button");btn.className="add";btn.textContent="ADD TO BAG";btn.onclick=()=>add(p.id);
+  info.append(h,d,price,btn);card.append(img,info);area.append(card);
+ });
+}
+function filter(cat,btn){
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");render(cat);
+}
+function add(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ const item=cart.find(x=>x.id===id);
+ if(item)item.qty++;else cart.push({...p,qty:1});
+ updateCart();alert("Added to your bag!");
+}
+function updateCart(){
+ document.getElementById("count").textContent=cart.reduce((s,p)=>s+p.qty,0);
+ const area=document.getElementById("cartItems");area.innerHTML="";
+ let total=0;
+ if(!cart.length)area.textContent="Your bag is empty.";
+ cart.forEach(p=>{
+  total+=p.price*p.qty;
+  const row=document.createElement("div");row.className="cart-item";
+  const name=document.createElement("span");name.textContent=p.name+" × "+p.qty+" — "+money(p.price*p.qty);
+  const remove=document.createElement("button");remove.textContent="Remove";
+  remove.onclick=()=>{cart=cart.filter(x=>x.id!==p.id);updateCart()};
+  row.append(name,remove);area.append(row);
+ });
+ document.getElementById("total").textContent="Total: "+money(total);
+}
+function openCart(){updateCart();document.getElementById("cartBox").style.display="block"}
+function closeBox(id){document.getElementById(id).style.display="none"}
+function openAdmin(){document.getElementById("loginBox").style.display="block"}
+function login(){
+ if(document.getElementById("password").value==="2468"){
+  closeBox("loginBox");document.getElementById("adminBox").style.display="block";renderAdmin();
+ }else alert("Incorrect password.");
+ document.getElementById("password").value="";
+}
+function renderAdmin(){
+ const area=document.getElementById("adminProducts");area.innerHTML="";
+ products.forEach(p=>{
+  const row=document.createElement("div");row.className="admin-item";
+  const img=document.createElement("img");img.src=p.image;
+  const name=document.createElement("strong");name.textContent=p.name+" — "+money(p.price);
+  const edit=document.createElement("button");edit.className="action";edit.textContent="Edit";edit.onclick=()=>editProduct(p.id);
+  const del=document.createElement("button");del.className="action delete";del.textContent="Delete";del.onclick=()=>deleteProduct(p.id);
+  row.append(img,name,document.createElement("br"),edit,del);area.append(row);
+ });
+}
+function resetForm(){
+ editId=null;imageData="";
+ ["pName","pPrice","pDescription"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("pImage").value="";
+ document.getElementById("imageStatus").textContent="Choose an image from your phone.";
+}
+function editProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ editId=id;imageData=p.image;
+ document.getElementById("pName").value=p.name;
+ document.getElementById("pPrice").value=p.price;
+ document.getElementById("pCategory").value=p.category;
+ document.getElementById("pDescription").value=p.description;
+ document.getElementById("imageStatus").textContent="Existing photo kept unless replaced.";
+ document.getElementById("pName").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("pImage").addEventListener("change",function(){
+ const file=this.files[0];if(!file)return;
+ if(file.size>1500000){alert("Please choose a photo under 1.5 MB.");this.value="";return}
+ const reader=new FileReader();
+ reader.onload=e=>{imageData=e.target.result;document.getElementById("imageStatus").textContent="Photo ready!"};
+ reader.readAsDataURL(file);
+});
+function saveProduct(){
+ const name=document.getElementById("pName").value.trim();
+ const price=Number(document.getElementById("pPrice").value);
+ if(!name||price<=0||!imageData){alert("Enter a name, price and choose a photo.");return}
+ const item={id:editId||Date.now(),name,price,category:document.getElementById("pCategory").value,description:document.getElementById("pDescription").value.trim(),image:imageData};
+ if(editId){products=products.map(p=>p.id===editId?item:p)}
+ else products.push(item);
+ if(!saveDB())return;
+ resetForm();render();renderAdmin();alert("Product saved!");
+}
+function deleteProduct(id){
+ if(!confirm("Delete this product?"))return;
+ products=products.filter(p=>p.id!==id);
+ if(saveDB()){render();renderAdmin()}
+}
+function saveSettings(){
+ const number=document.getElementById("waNumber").value.replace(/\D/g,"");
+ localStorage.setItem("sc_whatsapp",number);
+ updateContact();alert("WhatsApp number saved.");
+}
+function updateContact(){
+ const number=localStorage.getItem("sc_whatsapp")||"";
+ const link=document.getElementById("contact");
+ link.href=number?"https://wa.me/"+number:"#";
+}
+function checkout(){
+ const number=localStorage.getItem("sc_whatsapp")||"";
+ if(!number){alert("Store owner must add a WhatsApp number in Admin Settings first.");return}
+ if(!cart.length){alert("Your bag is empty.");return}
+ const customer=document.getElementById("customer").value.trim();
+ const address=document.getElementById("address").value.trim();
+ if(!customer||!address){alert("Please enter your name and address.");return}
+ let message="Hello! I would like to place an order from Serve Christianity.\nName: "+customer+"\nAddress: "+address+"\n\n";
+ cart.forEach(p=>message+=p.name+" x "+p.qty+" = "+money(p.price*p.qty)+"\n");
+ message+="\nTotal: "+money(cart.reduce((s,p)=>s+p.price*p.qty,0));
+ window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank");
+}
+render();
+updateContact();
+</script>
+</body>
+</html>
